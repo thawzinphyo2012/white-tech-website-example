@@ -1,0 +1,1049 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>White Technology — Modern Technology Solutions</title>
+  <script>
+    (function () {
+      if (window.location.hash.toLowerCase() === '#login') {
+        var admin = window.location.protocol === 'file:'
+          ? 'http://127.0.0.1:8000/admin/login'
+          : window.location.origin + '/admin/login';
+        window.location.replace(admin);
+        return;
+      }
+      var t = localStorage.getItem('theme');
+      var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+      var l = localStorage.getItem('lang');
+      if (l === 'my') document.documentElement.lang = 'my';
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { 50: '#f0f7ff', 100: '#e0effe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased">
+
+  <header class="animate-header fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-[box-shadow,background-color,border-color] duration-300" id="site-header">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2" aria-label="Main">
+      <a href="#home" class="flex items-center gap-2 font-semibold text-base sm:text-lg tracking-tight min-w-0 shrink">
+        <span class="w-8 h-8 shrink-0 rounded-lg bg-brand-600 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <span class="truncate sm:hidden" data-i18n="site.brandShort">White Tech</span>
+        <span class="truncate hidden sm:inline" data-i18n="site.brand">White Technology</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-600 dark:text-slate-400">
+        <a href="#home" data-i18n="nav.home" class="hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+        <a href="#about" data-i18n="nav.about" class="hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
+        <a href="#services" data-i18n="nav.services" class="hover:text-slate-900 dark:hover:text-white transition-colors">Services</a>
+        <a href="#design" data-i18n="nav.design" class="hover:text-slate-900 dark:hover:text-white transition-colors">Design</a>
+        <a href="#testimonial" data-i18n="nav.testimonial" class="hover:text-slate-900 dark:hover:text-white transition-colors">Testimonial</a>
+        <a href="#faq" data-i18n="nav.faq" class="hover:text-slate-900 dark:hover:text-white transition-colors">FAQ</a>
+        <a href="contact.html" data-i18n="nav.contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="lang-toggle px-2 py-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-xs sm:text-sm font-medium min-w-[2.5rem]"
+          aria-label="Switch language"
+          title="မြန်မာ / English"
+        >
+          <span id="lang-toggle-label">မြန်မာ</span>
+        </button>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
+          aria-label="Toggle night mode"
+          aria-pressed="false"
+          title="Night mode"
+        >
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <a href="get-started.html" data-i18n="nav.getStarted" class="btn-lift hidden md:inline-flex text-sm font-medium px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
+          Get started
+        </a>
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md shadow-lg" aria-hidden="true">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1">
+        <a href="#home" data-i18n="nav.home" class="mobile-nav-link">Home</a>
+        <a href="#about" data-i18n="nav.about" class="mobile-nav-link">About</a>
+        <a href="#services" data-i18n="nav.services" class="mobile-nav-link">Services</a>
+        <a href="#design" data-i18n="nav.design" class="mobile-nav-link">Design</a>
+        <a href="#testimonial" data-i18n="nav.testimonial" class="mobile-nav-link">Testimonial</a>
+        <a href="#faq" data-i18n="nav.faq" class="mobile-nav-link">FAQ</a>
+        <a href="contact.html" data-i18n="nav.contact" class="mobile-nav-link">Contact</a>
+        <a href="get-started.html" data-i18n="nav.getStarted" class="btn-lift mt-2 w-full text-center px-4 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700">
+          Get started
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="pt-24 sm:pt-32 pb-16 sm:pb-20 md:pt-40 md:pb-28 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto text-center">
+        <div class="hero-badge inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600 mb-8">
+          <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span data-i18n="hero.badge">Now shipping WhiteCloud 3.0</span>
+        </div>
+        <h1 data-i18n="hero.title" class="hero-title text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight max-w-4xl mx-auto leading-[1.15]">
+          Technology built for teams that move fast
+        </h1>
+        <p data-i18n="hero.subtitle" class="hero-text mt-6 text-base sm:text-lg md:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed px-1">
+          We design cloud infrastructure, AI workflows, and secure software so your business scales without friction.
+        </p>
+        <div class="hero-btns mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#services" data-i18n="hero.explore" class="btn-lift w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700 shadow-lg shadow-brand-600/20">
+            Explore services
+          </a>
+          <a href="#about" data-i18n="hero.learn" class="btn-lift w-full sm:w-auto px-8 py-3.5 rounded-xl border border-slate-200 text-slate-700 font-medium hover:bg-slate-50">
+            Learn about us
+          </a>
+        </div>
+        <div class="hero-dashboard mt-10 sm:mt-16 max-w-4xl mx-auto rounded-2xl border border-slate-200 bg-slate-50 p-1.5 sm:p-2 shadow-2xl shadow-slate-200/50" style="animation: fadeUp 1s ease-out 0.65s both, float 4s ease-in-out 2s infinite;">
+          <div class="rounded-xl bg-white border border-slate-100 overflow-hidden">
+            <div class="flex items-center gap-2 px-4 py-3 border-b border-slate-100 bg-slate-50/50">
+              <span class="w-3 h-3 rounded-full bg-red-400"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <span id="hero-dash-hostname" class="ml-4 text-xs text-slate-400 font-mono">dashboard.whitetechnology.io</span>
+            </div>
+            <div class="p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="hero-metric col-span-2 md:col-span-1 p-4 rounded-lg bg-brand-50 border border-brand-100">
+                <p class="text-xs text-slate-500" data-i18n="dash.uptime">Uptime</p>
+                <p id="hero-dash-uptime" class="text-2xl font-bold text-brand-700 mt-1">99.99%</p>
+              </div>
+              <div class="hero-metric p-4 rounded-lg bg-slate-50 border border-slate-100">
+                <p class="text-xs text-slate-500" data-i18n="dash.requests">Requests</p>
+                <p id="hero-dash-requests" class="text-2xl font-bold mt-1">2.4M</p>
+              </div>
+              <div class="hero-metric p-4 rounded-lg bg-slate-50 border border-slate-100">
+                <p class="text-xs text-slate-500" data-i18n="dash.latency">Latency</p>
+                <p id="hero-dash-latency" class="text-2xl font-bold mt-1">12ms</p>
+              </div>
+              <div class="hero-metric col-span-2 p-4 rounded-lg bg-slate-50 border border-slate-100">
+                <div class="flex items-end gap-1 h-16" id="chart-bars">
+                  <div class="bar-grow flex-1 bg-brand-200 rounded-t h-8" style="animation-delay: 1.2s"></div>
+                  <div class="bar-grow flex-1 bg-brand-300 rounded-t h-12" style="animation-delay: 1.35s"></div>
+                  <div class="bar-grow flex-1 bg-brand-400 rounded-t h-10" style="animation-delay: 1.5s"></div>
+                  <div class="bar-grow flex-1 bg-brand-500 rounded-t h-16" style="animation-delay: 1.65s"></div>
+                  <div class="bar-grow flex-1 bg-brand-600 rounded-t h-14" style="animation-delay: 1.8s"></div>
+                  <div class="bar-grow flex-1 bg-brand-500 rounded-t h-11" style="animation-delay: 1.95s"></div>
+                  <div class="bar-grow flex-1 bg-brand-400 rounded-t h-12" style="animation-delay: 2.1s"></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-3" data-i18n="dash.traffic">Traffic — last 7 days</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-10 sm:py-12 border-y border-slate-100 bg-slate-50/50 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-2 sm:px-6 reveal">
+        <p class="text-center text-xs font-medium text-slate-400 uppercase tracking-widest mb-6 sm:mb-8" data-i18n="partners.title">Trusted by innovative teams</p>
+        <div id="partners-scroll" class="md:overflow-visible">
+        <div id="partners-marquee" class="logo-marquee reveal-stagger flex flex-wrap md:flex-wrap items-center justify-center gap-x-12 gap-y-6 text-slate-300 font-semibold text-lg">
+          <span>Acme Corp</span><span>Vertex</span><span>Helix</span><span>Pulse AI</span><span>Orbit</span>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 border-t border-slate-100">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+        <div class="reveal order-2 lg:order-none">
+          <span id="about-label" data-i18n="about.label" class="section-label text-sm font-medium text-brand-600">About us</span>
+          <h2 id="about-title" data-i18n="about.title" class="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight">
+            Building technology that empowers every team
+          </h2>
+          <p id="about-text" data-i18n="about.text" class="mt-4 sm:mt-6 text-base sm:text-lg text-slate-500 leading-relaxed">
+            Founded in 2018, White Technology helps companies ship faster with reliable cloud systems, intelligent automation, and software crafted for scale.
+          </p>
+        </div>
+        <div class="reveal-right relative rounded-2xl overflow-hidden border border-slate-200 shadow-xl shadow-slate-200/60 aspect-[4/3] bg-slate-100 min-h-[200px] sm:min-h-[240px] order-1 lg:order-none">
+          <img
+            id="about-image"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+            alt="White Technology team collaborating on technology projects"
+            class="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/25 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 sm:py-16 px-4 sm:px-6 bg-slate-50 border-y border-slate-100">
+      <div class="max-w-6xl mx-auto grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-8 reveal-stagger">
+        <div class="card-lift p-8 rounded-2xl bg-white border border-slate-200">
+          <p class="text-4xl font-bold text-brand-600"><span data-stat-label="stat1.label" data-count="150" data-suffix="+">0</span></p>
+          <p class="mt-2 font-medium" data-i18n="stat1.label">Enterprise clients</p>
+          <p class="mt-2 text-sm text-slate-500" data-i18n="stat1.desc">Across finance, health, and SaaS industries worldwide.</p>
+        </div>
+        <div class="card-lift p-8 rounded-2xl bg-white border border-slate-200">
+          <p class="text-4xl font-bold text-brand-600"><span data-stat-label="stat2.label" data-count="8">0</span></p>
+          <p class="mt-2 font-medium" data-i18n="stat2.label">Global offices</p>
+          <p class="mt-2 text-sm text-slate-500" data-i18n="stat2.desc">Teams in North America, Europe, and Asia-Pacific.</p>
+        </div>
+        <div class="card-lift p-8 rounded-2xl bg-white border border-slate-200">
+          <p class="text-4xl font-bold text-brand-600"><span data-stat-label="stat3.label" data-count="99.99" data-suffix="%" data-decimals="2">0</span></p>
+          <p class="mt-2 font-medium" data-i18n="stat3.label">Platform uptime</p>
+          <p class="mt-2 text-sm text-slate-500" data-i18n="stat3.desc">Measured across all production environments.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20 md:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <div class="reveal-left">
+          <h3 data-i18n="mission.title" class="text-xl sm:text-2xl font-bold tracking-tight">Our mission</h3>
+          <p data-i18n="mission.p1" class="mt-4 text-slate-500 leading-relaxed">
+            We believe great software should be invisible—fast, secure, and dependable. Our mission is to remove technical friction so teams can focus on what matters: their product and their customers.
+          </p>
+          <p data-i18n="mission.p2" class="mt-4 text-slate-500 leading-relaxed">
+            From startups to Fortune 500, we partner at every stage—from architecture reviews to full platform builds and 24/7 operations.
+          </p>
+        </div>
+        <div class="space-y-6 reveal-right">
+          <div class="card-lift reveal flex gap-4 p-6 rounded-xl border border-slate-200" data-delay="0">
+            <span class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-bold flex-shrink-0">01</span>
+            <div>
+              <h4 class="font-semibold" data-i18n="mission.v1.title">Clarity first</h4>
+              <p class="mt-1 text-sm text-slate-500" data-i18n="mission.v1.desc">Transparent roadmaps, honest timelines, and documentation you can actually use.</p>
+            </div>
+          </div>
+          <div class="card-lift reveal flex gap-4 p-6 rounded-xl border border-slate-200" data-delay="100">
+            <span class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-bold flex-shrink-0">02</span>
+            <div>
+              <h4 class="font-semibold" data-i18n="mission.v2.title">Security by design</h4>
+              <p class="mt-1 text-sm text-slate-500" data-i18n="mission.v2.desc">Compliance and zero-trust principles built in from day one.</p>
+            </div>
+          </div>
+          <div class="card-lift reveal flex gap-4 p-6 rounded-xl border border-slate-200" data-delay="200">
+            <span class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-bold flex-shrink-0">03</span>
+            <div>
+              <h4 class="font-semibold" data-i18n="mission.v3.title">Long-term partnership</h4>
+              <p class="mt-1 text-sm text-slate-500" data-i18n="mission.v3.desc">We grow with you—ongoing support, not one-off handoffs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-slate-50 border-t border-slate-100">
+      <div class="max-w-6xl mx-auto">
+        <h3 data-i18n="team.title" class="reveal text-xl sm:text-2xl font-bold text-center mb-8 sm:mb-12">Leadership team</h3>
+        <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="card-lift reveal-scale text-center p-6 rounded-2xl bg-white border border-slate-200" data-delay="0">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=256&h=256&crop=faces"
+              alt="Alex Morgan, CEO"
+              width="96"
+              height="96"
+              class="w-24 h-24 mx-auto rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-600 shadow-md bg-slate-200"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="mt-4 font-semibold">Alex Morgan</p>
+            <p class="text-sm text-slate-500" data-i18n="team.1.role">CEO & Co-founder</p>
+          </div>
+          <div class="card-lift reveal-scale text-center p-6 rounded-2xl bg-white border border-slate-200" data-delay="100">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&h=256&crop=faces"
+              alt="Sarah Kim, CTO"
+              width="96"
+              height="96"
+              class="w-24 h-24 mx-auto rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-600 shadow-md bg-slate-200"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="mt-4 font-semibold">Sarah Kim</p>
+            <p class="text-sm text-slate-500" data-i18n="team.2.role">CTO</p>
+          </div>
+          <div class="card-lift reveal-scale text-center p-6 rounded-2xl bg-white border border-slate-200" data-delay="200">
+            <img
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=256&h=256&crop=faces"
+              alt="James Rivera, Head of Engineering"
+              width="96"
+              height="96"
+              class="w-24 h-24 mx-auto rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-600 shadow-md bg-slate-200"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="mt-4 font-semibold">James Rivera</p>
+            <p class="text-sm text-slate-500" data-i18n="team.3.role">Head of Engineering</p>
+          </div>
+          <div class="card-lift reveal-scale text-center p-6 rounded-2xl bg-white border border-slate-200" data-delay="300">
+            <img
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=256&h=256&crop=faces"
+              alt="Lisa Park, VP of Client Success"
+              width="96"
+              height="96"
+              class="w-24 h-24 mx-auto rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-600 shadow-md bg-slate-200"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="mt-4 font-semibold">Lisa Park</p>
+            <p class="text-sm text-slate-500" data-i18n="team.4.role">VP of Client Success</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 border-t border-slate-100">
+      <div class="max-w-6xl mx-auto text-center mb-10 sm:mb-16 reveal">
+        <span data-i18n="services.label" class="section-label text-sm font-medium text-brand-600">Services</span>
+        <h2 data-i18n="services.title" class="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight px-1">Everything you need to ship</h2>
+        <p data-i18n="services.subtitle" class="mt-4 sm:mt-6 text-base sm:text-lg text-slate-500 max-w-2xl mx-auto px-1">
+          End-to-end technology services designed for clarity, speed, and reliability.
+        </p>
+      </div>
+      <div id="services-grid" class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="service-card card-lift reveal group border border-slate-200 hover:border-slate-300 overflow-hidden rounded-2xl" data-delay="0">
+          <div class="service-card-media">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Cloud Infrastructure" loading="lazy" decoding="async" />
+            <div class="service-card-overlay"></div>
+            <div class="service-card-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+            </div>
+          </div>
+          <div class="service-card-body p-6 sm:p-8">
+            <h3 data-i18n="svc1.title" class="text-xl font-semibold">Cloud Infrastructure</h3>
+            <p data-i18n="svc1.desc" class="mt-3 text-slate-500 leading-relaxed">Scalable hosting on AWS, GCP, and Azure with CI/CD, monitoring, and auto-scaling.</p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600">
+              <li data-i18n="svc1.f1">• Kubernetes & serverless</li>
+              <li data-i18n="svc1.f2">• Multi-region deployments</li>
+              <li data-i18n="svc1.f3">• Cost optimization</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service-card card-lift reveal group border border-slate-200 hover:border-slate-300 overflow-hidden rounded-2xl" data-delay="100">
+          <div class="service-card-media">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="AI & Automation" loading="lazy" decoding="async" />
+            <div class="service-card-overlay"></div>
+            <div class="service-card-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            </div>
+          </div>
+          <div class="service-card-body p-6 sm:p-8">
+            <h3 data-i18n="svc2.title" class="text-xl font-semibold">AI & Automation</h3>
+            <p data-i18n="svc2.desc" class="mt-3 text-slate-500 leading-relaxed">LLM integrations, intelligent workflows, and data pipelines that save hours every week.</p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600">
+              <li data-i18n="svc2.f1">• Custom chatbots & agents</li>
+              <li data-i18n="svc2.f2">• Document processing</li>
+              <li data-i18n="svc2.f3">• Workflow automation</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service-card card-lift reveal group border border-slate-200 hover:border-slate-300 overflow-hidden rounded-2xl" data-delay="200">
+          <div class="service-card-media">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="Security & Compliance" loading="lazy" decoding="async" />
+            <div class="service-card-overlay"></div>
+            <div class="service-card-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+            </div>
+          </div>
+          <div class="service-card-body p-6 sm:p-8">
+            <h3 data-i18n="svc3.title" class="text-xl font-semibold">Security & Compliance</h3>
+            <p data-i18n="svc3.desc" class="mt-3 text-slate-500 leading-relaxed">SOC 2, GDPR, and zero-trust architecture from day one—not bolted on later.</p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600">
+              <li data-i18n="svc3.f1">• Penetration testing</li>
+              <li data-i18n="svc3.f2">• Audit preparation</li>
+              <li data-i18n="svc3.f3">• SSO & identity management</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service-card card-lift reveal group border border-slate-200 hover:border-slate-300 overflow-hidden rounded-2xl" data-delay="300">
+          <div class="service-card-media">
+            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80" alt="Custom Software" loading="lazy" decoding="async" />
+            <div class="service-card-overlay"></div>
+            <div class="service-card-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+            </div>
+          </div>
+          <div class="service-card-body p-6 sm:p-8">
+            <h3 data-i18n="svc4.title" class="text-xl font-semibold">Custom Software</h3>
+            <p data-i18n="svc4.desc" class="mt-3 text-slate-500 leading-relaxed">Web and mobile apps built with modern stacks—React, Node, Python, and more.</p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600">
+              <li data-i18n="svc4.f1">• MVP to enterprise scale</li>
+              <li data-i18n="svc4.f2">• API design & integration</li>
+              <li data-i18n="svc4.f3">• Legacy modernization</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service-card card-lift reveal group border border-slate-200 hover:border-slate-300 overflow-hidden rounded-2xl" data-delay="400">
+          <div class="service-card-media">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Data & Analytics" loading="lazy" decoding="async" />
+            <div class="service-card-overlay"></div>
+            <div class="service-card-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            </div>
+          </div>
+          <div class="service-card-body p-6 sm:p-8">
+            <h3 data-i18n="svc5.title" class="text-xl font-semibold">Data & Analytics</h3>
+            <p data-i18n="svc5.desc" class="mt-3 text-slate-500 leading-relaxed">Warehouses, dashboards, and real-time pipelines for data-driven decisions.</p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600">
+              <li data-i18n="svc5.f1">• Snowflake & BigQuery</li>
+              <li data-i18n="svc5.f2">• BI dashboards</li>
+              <li data-i18n="svc5.f3">• ETL pipelines</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service-card card-lift reveal group border border-slate-200 hover:border-slate-300 overflow-hidden rounded-2xl" data-delay="500">
+          <div class="service-card-media">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="24/7 Support" loading="lazy" decoding="async" />
+            <div class="service-card-overlay"></div>
+            <div class="service-card-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            </div>
+          </div>
+          <div class="service-card-body p-6 sm:p-8">
+            <h3 data-i18n="svc6.title" class="text-xl font-semibold">24/7 Support</h3>
+            <p data-i18n="svc6.desc" class="mt-3 text-slate-500 leading-relaxed">Dedicated engineers on call with under 15-minute response times for critical issues.</p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600">
+              <li data-i18n="svc6.f1">• Incident response</li>
+              <li data-i18n="svc6.f2">• Performance tuning</li>
+              <li data-i18n="svc6.f3">• SLA guarantees</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DESIGN -->
+    <section id="design" class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-slate-50 border-t border-slate-100 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto text-center mb-10 sm:mb-14 reveal">
+        <span data-i18n="design.label" class="section-label text-sm font-medium text-brand-600">Design</span>
+        <h2 data-i18n="design.title" class="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight px-1">Interfaces people love to use</h2>
+        <p data-i18n="design.subtitle" class="mt-4 text-base sm:text-lg text-slate-500 max-w-2xl mx-auto px-1">
+          Product design, brand systems, and marketing visuals crafted for clarity, conversion, and delight.
+        </p>
+      </div>
+      <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
+        <article class="design-card design-card-featured reveal-scale lg:col-span-7 group" data-delay="0">
+          <div class="design-card-media">
+            <img id="design-image-1" src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=80" alt="WhiteCloud dashboard UI design" loading="lazy" decoding="async" />
+            <div class="design-card-overlay"></div>
+          </div>
+          <div class="design-card-body">
+            <span data-i18n="design.1.cat" class="design-card-tag">Product UI</span>
+            <h3 data-i18n="design.1.title" class="design-card-title">WhiteCloud Dashboard</h3>
+            <p data-i18n="design.1.desc" class="design-card-desc">Analytics workspace with real-time metrics, role-based views, and a cohesive design system.</p>
+          </div>
+        </article>
+        <article class="design-card reveal-scale lg:col-span-5 group" data-delay="100">
+          <div class="design-card-media design-card-media-short">
+            <img id="design-image-2" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80" alt="Mobile banking app interface" loading="lazy" decoding="async" />
+            <div class="design-card-overlay"></div>
+          </div>
+          <div class="design-card-body">
+            <span data-i18n="design.2.cat" class="design-card-tag">Mobile App</span>
+            <h3 data-i18n="design.2.title" class="design-card-title">Pulse Finance</h3>
+            <p data-i18n="design.2.desc" class="design-card-desc">iOS & Android flows for payments, budgeting, and biometric sign-in.</p>
+          </div>
+        </article>
+        <article class="design-card reveal-scale lg:col-span-4 group" data-delay="150">
+          <div class="design-card-media design-card-media-short">
+            <img id="design-image-3" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=800&q=80" alt="Brand identity design" loading="lazy" decoding="async" />
+            <div class="design-card-overlay"></div>
+          </div>
+          <div class="design-card-body">
+            <span data-i18n="design.3.cat" class="design-card-tag">Brand</span>
+            <h3 data-i18n="design.3.title" class="design-card-title">Vertex Rebrand</h3>
+            <p data-i18n="design.3.desc" class="design-card-desc">Logo, color palette, typography, and social templates for a SaaS launch.</p>
+          </div>
+        </article>
+        <article class="design-card reveal-scale lg:col-span-4 group" data-delay="200">
+          <div class="design-card-media design-card-media-short">
+            <img id="design-image-4" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Design system components" loading="lazy" decoding="async" />
+            <div class="design-card-overlay"></div>
+          </div>
+          <div class="design-card-body">
+            <span data-i18n="design.4.cat" class="design-card-tag">Design System</span>
+            <h3 data-i18n="design.4.title" class="design-card-title">Helix UI Kit</h3>
+            <p data-i18n="design.4.desc" class="design-card-desc">Figma library with 120+ components, tokens, and dev-ready documentation.</p>
+          </div>
+        </article>
+        <article class="design-card reveal-scale lg:col-span-4 group" data-delay="250">
+          <div class="design-card-media design-card-media-short">
+            <img id="design-image-5" src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=800&q=80" alt="Marketing landing page design" loading="lazy" decoding="async" />
+            <div class="design-card-overlay"></div>
+          </div>
+          <div class="design-card-body">
+            <span data-i18n="design.5.cat" class="design-card-tag">Web</span>
+            <h3 data-i18n="design.5.title" class="design-card-title">Orbit Launch Site</h3>
+            <p data-i18n="design.5.desc" class="design-card-desc">High-converting landing pages with motion, A/B variants, and SEO structure.</p>
+          </div>
+        </article>
+      </div>
+      <div class="max-w-6xl mx-auto mt-10 sm:mt-12 grid sm:grid-cols-3 gap-4 reveal-stagger">
+        <div class="design-stat card-lift p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 text-center">
+          <p id="design-stat-1-value" class="text-3xl font-bold text-brand-600">120+</p>
+          <p data-i18n="design.stat1" class="mt-1 text-sm text-slate-500">Products shipped</p>
+        </div>
+        <div class="design-stat card-lift p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 text-center">
+          <p id="design-stat-2-value" class="text-3xl font-bold text-brand-600">48h</p>
+          <p data-i18n="design.stat2" class="mt-1 text-sm text-slate-500">First prototype turnaround</p>
+        </div>
+        <div class="design-stat card-lift p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 text-center sm:col-span-1 col-span-1">
+          <p id="design-stat-3-value" class="text-3xl font-bold text-brand-600">4.9</p>
+          <p data-i18n="design.stat3" class="mt-1 text-sm text-slate-500">Design client rating</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section id="testimonial" class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 bg-white border-t border-slate-100">
+      <div class="max-w-6xl mx-auto text-center mb-12 reveal">
+        <span data-i18n="test.label" class="section-label text-sm font-medium text-brand-600">Testimonials</span>
+        <h2 data-i18n="test.title" class="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight px-1">What our clients say</h2>
+        <p data-i18n="test.subtitle" class="mt-4 sm:mt-6 text-base sm:text-lg text-slate-500 max-w-2xl mx-auto px-1">
+          Real stories from teams who scaled faster, shipped safer, and grew with White Technology.
+        </p>
+      </div>
+      <div class="max-w-4xl mx-auto mb-8 sm:mb-12 px-2 sm:px-6">
+        <blockquote class="card-lift reveal-scale text-center p-6 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-white border border-slate-200">
+          <p id="testimonial-featured-quote" data-i18n="test.featured" class="text-lg sm:text-2xl md:text-3xl font-medium leading-snug text-slate-800">
+            "White Technology transformed how we ship software. Our deploy frequency tripled and incidents dropped by half in the first quarter."
+          </p>
+          <footer class="mt-8 flex flex-col items-center gap-3">
+            <img
+              id="testimonial-featured-img"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=128&h=128&crop=faces"
+              alt="Sarah Kim"
+              width="56"
+              height="56"
+              class="w-14 h-14 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-600 shadow-md bg-slate-200"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <p id="testimonial-featured-name" class="font-medium">Sarah Kim</p>
+              <p id="testimonial-featured-role" class="text-sm text-slate-500" data-i18n="test.featured.role">CTO, Vertex Systems</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+      <div class="relative max-w-6xl mx-auto px-2 sm:px-6 pb-14 sm:pb-10 md:pb-0 reveal" id="testimonial-slider">
+        <div class="overflow-hidden -mx-3">
+          <div id="testimonial-track" class="testimonial-track">
+            <article class="testimonial-slide reveal-fade" data-delay="0">
+              <div class="card-lift h-full p-8 rounded-2xl border border-slate-200 bg-white">
+                <p data-i18n="test.1.quote" class="text-slate-600 leading-relaxed">"Their cloud migration was flawless. We cut infrastructure costs by 35% while improving performance."</p>
+                <div class="mt-6 flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=96&h=96&crop=faces" alt="Marcus Reed" width="44" height="44" class="w-11 h-11 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-600 shrink-0 bg-slate-200" loading="lazy" decoding="async" />
+                  <div>
+                    <p class="font-medium text-sm">Marcus Reed</p>
+                    <p class="text-xs text-slate-500" data-i18n="test.1.role">VP Engineering, Helix</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-slide reveal-fade" data-delay="60">
+              <div class="card-lift h-full p-8 rounded-2xl border border-slate-200 bg-white">
+                <p data-i18n="test.2.quote" class="text-slate-600 leading-relaxed">"The AI automation they built saves our support team 20 hours a week. ROI was visible within the first month."</p>
+                <div class="mt-6 flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=96&h=96&crop=faces" alt="Elena Wu" width="44" height="44" class="w-11 h-11 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-600 shrink-0 bg-slate-200" loading="lazy" decoding="async" />
+                  <div>
+                    <p class="font-medium text-sm">Elena Wu</p>
+                    <p class="text-xs text-slate-500" data-i18n="test.2.role">COO, Pulse AI</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-slide reveal-fade" data-delay="120">
+              <div class="card-lift h-full p-8 rounded-2xl border border-slate-200 bg-white">
+                <p data-i18n="test.3.quote" class="text-slate-600 leading-relaxed">"We passed our SOC 2 audit on the first try thanks to White Technology's security architecture."</p>
+                <div class="mt-6 flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=96&h=96&crop=faces" alt="David Torres" width="44" height="44" class="w-11 h-11 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-600 shrink-0 bg-slate-200" loading="lazy" decoding="async" />
+                  <div>
+                    <p class="font-medium text-sm">David Torres</p>
+                    <p class="text-xs text-slate-500" data-i18n="test.3.role">CISO, Acme Corp</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-slide reveal-fade" data-delay="180">
+              <div class="card-lift h-full p-8 rounded-2xl border border-slate-200 bg-white">
+                <p data-i18n="test.4.quote" class="text-slate-600 leading-relaxed">"From MVP to Series B, White Technology has been our technical backbone. I recommend them without hesitation."</p>
+                <div class="mt-6 flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=96&h=96&crop=faces" alt="Nina Chen" width="44" height="44" class="w-11 h-11 rounded-full object-cover ring-2 ring-slate-100 dark:ring-slate-600 shrink-0 bg-slate-200" loading="lazy" decoding="async" />
+                  <div>
+                    <p class="font-medium text-sm">Nina Chen</p>
+                    <p class="text-xs text-slate-500" data-i18n="test.4.role">Founder, Orbit</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <button type="button" id="testimonial-prev" aria-label="Previous" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 md:-translate-x-4 w-10 h-10 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button type="button" id="testimonial-next" aria-label="Next" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 md:translate-x-4 w-10 h-10 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <div id="testimonial-dots" class="flex justify-center gap-2 mt-8"></div>
+      </div>
+      <div id="testimonial-stats" class="max-w-6xl mx-auto mt-12 sm:mt-16 grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-center gap-4 sm:gap-12 text-center px-4 sm:px-6 reveal-stagger">
+        <div>
+          <p class="text-4xl font-bold text-brand-600"><span data-stat-label="test.stat1" data-count="4.9" data-decimals="1">0</span></p>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="test.stat1">Average rating</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold text-brand-600"><span data-stat-label="test.stat2" data-count="200" data-suffix="+">0</span></p>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="test.stat2">Client reviews</p>
+        </div>
+        <div>
+          <p class="text-4xl font-bold text-brand-600"><span data-stat-label="test.stat3" data-count="98" data-suffix="%">0</span></p>
+          <p class="text-sm text-slate-500 mt-1" data-i18n="test.stat3">Would recommend</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section py-16 sm:py-20 md:py-24 px-4 sm:px-6 border-t">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10 sm:mb-14 reveal">
+          <span data-i18n="faq.label" class="faq-label section-label text-sm font-semibold uppercase tracking-widest">Answers</span>
+          <h2 data-i18n="faq.title" class="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">Frequently asked questions</h2>
+          <p data-i18n="faq.subtitle" class="faq-subtitle mt-4 text-base sm:text-lg max-w-2xl mx-auto px-1">
+            Quick answers about timelines, deliverables, and how we work with your team.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-3 sm:gap-4">
+          <div class="faq-item reveal" data-delay="0">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.1.q">How long does a typical project take to launch?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.1.a">Most MVPs ship in 6–10 weeks; larger platforms often take 3–6 months. We share a clear timeline after discovery.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal" data-delay="50">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.2.q">Can you work with our existing brand or tech stack?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.2.a">Yes. We adapt to your brand guidelines and integrate with AWS, GCP, Azure, React, Node, Python, and more.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal" data-delay="100">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.3.q">Do you work with clients outside the United States?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.3.a">Absolutely. We partner with teams across North America, Europe, and Asia-Pacific with async-friendly workflows.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal" data-delay="150">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.4.q">Do you collaborate with in-house teams or other vendors?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.4.a">We often embed with internal engineers or coordinate with agencies, printers, and dev shops on your behalf.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal" data-delay="200">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.5.q">What deliverables are included at handoff?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.5.a">Source code, infrastructure configs, documentation, runbooks, and training sessions—everything needed to operate independently.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal" data-delay="250">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.6.q">What do you need from us to get started?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.6.a">Goals, constraints, access to stakeholders, and any existing assets. We run a short discovery call to align scope.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal" data-delay="300">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.7.q">How do revisions and feedback rounds work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.7.a">Each phase includes agreed review cycles. We use shared boards and weekly demos so feedback stays structured and on schedule.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal" data-delay="350">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.8.q">How do payments and deposits work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.8.a">Projects typically start with a deposit, then milestone-based invoicing. Enterprise clients can arrange NET-30 terms.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal" data-delay="400">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.9.q">What is your pricing structure?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.9.a">Fixed-scope quotes for defined work, or monthly retainers for ongoing product and platform teams. No surprise billing.</p>
+            </div>
+          </div>
+          <div class="faq-item reveal" data-delay="450">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq.10.q">What if the project scope changes mid-way?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" role="region">
+              <p data-i18n="faq.10.a">We document change requests with impact on timeline and budget. You approve before we proceed—no silent scope creep.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="py-16 sm:py-20 md:py-24 px-4 sm:px-6 border-t border-slate-100 bg-slate-50/30">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <span data-i18n="contact.label" class="section-label text-sm font-medium text-brand-600">Contact</span>
+        <h2 data-i18n="contact.title" class="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight px-1">Let's build something together</h2>
+        <p data-i18n="contact.subtitle" class="mt-4 text-base sm:text-lg text-slate-500 max-w-xl mx-auto px-1">
+          Have a project in mind? Send us a message—we typically respond within one business day.
+        </p>
+        <a href="get-started.html" data-i18n="nav.getStarted" class="btn-lift inline-flex w-full sm:w-auto justify-center mt-8 px-8 py-3.5 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700 shadow-lg shadow-brand-600/20">
+          Get started
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-100 py-10 sm:py-12 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-slate-400 text-center sm:text-left reveal-fade">
+      <p class="text-xs sm:text-sm" data-i18n="footer.rights">&copy; 2026 White Technology. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 sm:gap-6">
+        <a href="#home" data-i18n="nav.home" class="hover:text-slate-600">Home</a>
+        <a href="#about" data-i18n="nav.about" class="hover:text-slate-600">About</a>
+        <a href="#services" data-i18n="nav.services" class="hover:text-slate-600">Services</a>
+        <a href="#design" data-i18n="nav.design" class="hover:text-slate-600">Design</a>
+        <a href="#testimonial" data-i18n="nav.testimonial" class="hover:text-slate-600">Testimonial</a>
+        <a href="#faq" data-i18n="nav.faq" class="hover:text-slate-600">FAQ</a>
+        <a href="contact.html" data-i18n="nav.contact" class="hover:text-slate-600">Contact</a>
+        <a href="/admin" id="admin-panel-link" data-i18n="footer.admin" class="hover:text-slate-600">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="cms.js"></script>
+  <script src="site-core.js"></script>
+  <script>
+    (function () {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Number counters
+      function animateCount(el) {
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const duration = 1800;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = target * eased;
+          el.textContent = (decimals ? value.toFixed(decimals) : Math.round(value)) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = (decimals ? target.toFixed(decimals) : Math.round(target)) + suffix;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      const countEls = document.querySelectorAll('[data-count]');
+      const countObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting || entry.target.dataset.counted) return;
+            entry.target.dataset.counted = 'true';
+            if (prefersReduced) {
+              const t = parseFloat(entry.target.dataset.count);
+              const suffix = entry.target.dataset.suffix || '';
+              const decimals = parseInt(entry.target.dataset.decimals || '0', 10);
+              entry.target.textContent = (decimals ? t.toFixed(decimals) : Math.round(t)) + suffix;
+            } else {
+              entry.target.classList.add('is-counting');
+              animateCount(entry.target);
+            }
+            countObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.5 }
+      );
+      countEls.forEach((el) => countObserver.observe(el));
+
+      // Testimonial auto slider (continuous sideways scroll)
+      function setupTestimonialSlider() {
+      if (window.__testimonialSliderReady) return;
+      const track = document.getElementById('testimonial-track');
+      const slider = document.getElementById('testimonial-slider');
+      if (track && slider) {
+      window.__testimonialSliderReady = true;
+        const prevBtn = document.getElementById('testimonial-prev');
+        const nextBtn = document.getElementById('testimonial-next');
+        const dotsWrap = document.getElementById('testimonial-dots');
+        const AUTOPLAY_MS = prefersReduced ? 5000 : 2800;
+
+        function useMarquee() {
+          return !prefersReduced && window.innerWidth >= 768;
+        }
+
+        let slides = Array.from(track.querySelectorAll('.testimonial-slide'));
+        let index = 0;
+        let perView = 1;
+        let maxIndex = 0;
+        let autoplayTimer = null;
+        let marqueeMode = false;
+
+        function getPerView() {
+          if (window.innerWidth >= 1024) return 3;
+          if (window.innerWidth >= 768) return 2;
+          return 1;
+        }
+
+        function setupMarquee() {
+          if (slides.length < 2) return false;
+          track.classList.remove('no-transition');
+          track.style.transform = '';
+          track.querySelectorAll('[data-clone]').forEach((el) => el.remove());
+          slides = Array.from(track.querySelectorAll('.testimonial-slide:not([data-clone])'));
+          slides.forEach((slide) => {
+            const clone = slide.cloneNode(true);
+            clone.setAttribute('data-clone', 'true');
+            clone.setAttribute('aria-hidden', 'true');
+            track.appendChild(clone);
+          });
+          marqueeMode = true;
+          track.classList.add('marquee-active');
+          dotsWrap.style.display = 'none';
+          prevBtn.style.display = 'none';
+          nextBtn.style.display = 'none';
+          return true;
+        }
+
+        function teardownMarquee() {
+          track.classList.remove('marquee-active', 'is-paused');
+          track.querySelectorAll('[data-clone]').forEach((el) => el.remove());
+          track.style.transform = '';
+          marqueeMode = false;
+          dotsWrap.style.display = '';
+          prevBtn.style.display = '';
+          nextBtn.style.display = '';
+          slides = Array.from(track.querySelectorAll('.testimonial-slide'));
+        }
+
+        function buildDots() {
+          dotsWrap.innerHTML = '';
+          const count = maxIndex + 1;
+          for (let i = 0; i < count; i++) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'w-2.5 h-2.5 rounded-full transition-colors ' + (i === index ? 'bg-brand-600' : 'bg-slate-300 hover:bg-slate-400');
+            dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+            dot.addEventListener('click', () => { goTo(i); resetAutoplay(); });
+            dotsWrap.appendChild(dot);
+          }
+        }
+
+        function updateDots() {
+          if (marqueeMode) return;
+          dotsWrap.querySelectorAll('button').forEach((dot, i) => {
+            dot.className = 'w-2.5 h-2.5 rounded-full transition-colors ' + (i === index ? 'bg-brand-600' : 'bg-slate-300 hover:bg-slate-400');
+          });
+        }
+
+        function layoutSlides() {
+          const viewport = track.parentElement;
+          const slideW = viewport.clientWidth / perView;
+          track.querySelectorAll('.testimonial-slide').forEach((s) => {
+            s.style.flex = '0 0 ' + slideW + 'px';
+            s.style.width = slideW + 'px';
+          });
+        }
+
+        function goTo(i, animate = true) {
+          if (marqueeMode) return;
+          index = ((i % (maxIndex + 1)) + (maxIndex + 1)) % (maxIndex + 1);
+          const offset = slides[0].offsetWidth * index;
+          if (!animate) track.classList.add('no-transition');
+          track.style.transform = 'translateX(-' + offset + 'px)';
+          if (!animate) {
+            track.offsetHeight;
+            track.classList.remove('no-transition');
+          }
+          updateDots();
+        }
+
+        function next() { goTo(index + 1); }
+        function prev() { goTo(index - 1); }
+
+        function refresh() {
+          perView = getPerView();
+          maxIndex = Math.max(0, slides.length - 1);
+
+          if (useMarquee()) {
+            if (marqueeMode) teardownMarquee();
+            layoutSlides();
+            setupMarquee();
+            return;
+          }
+
+          if (marqueeMode) teardownMarquee();
+          layoutSlides();
+          buildDots();
+          goTo(index, false);
+        }
+
+        function startAutoplay() {
+          stopAutoplay();
+          if (marqueeMode) return;
+          autoplayTimer = setInterval(next, AUTOPLAY_MS);
+        }
+
+        function stopAutoplay() {
+          if (autoplayTimer) clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+
+        function resetAutoplay() {
+          stopAutoplay();
+          startAutoplay();
+        }
+
+        function pauseMarquee(pause) {
+          track.classList.toggle('is-paused', pause);
+        }
+
+        prevBtn.addEventListener('click', () => { prev(); resetAutoplay(); });
+        nextBtn.addEventListener('click', () => { next(); resetAutoplay(); });
+        slider.addEventListener('mouseenter', () => {
+          if (marqueeMode) pauseMarquee(true);
+          else stopAutoplay();
+        });
+        slider.addEventListener('mouseleave', () => {
+          if (marqueeMode) pauseMarquee(false);
+          else startAutoplay();
+        });
+
+        let touchStartX = 0;
+        slider.addEventListener('touchstart', (e) => {
+          touchStartX = e.touches[0].clientX;
+          if (marqueeMode) pauseMarquee(true);
+          else stopAutoplay();
+        }, { passive: true });
+        slider.addEventListener('touchend', (e) => {
+          const diff = touchStartX - e.changedTouches[0].clientX;
+          if (!marqueeMode && Math.abs(diff) > 50) diff > 0 ? next() : prev();
+          if (marqueeMode) pauseMarquee(false);
+          else resetAutoplay();
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          refresh();
+          if (!marqueeMode) resetAutoplay();
+        });
+
+        let sliderReady = false;
+
+        function initSlider() {
+          refresh();
+          sliderReady = true;
+          if (!marqueeMode) startAutoplay();
+        }
+
+        const sliderObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                if (!sliderReady) initSlider();
+                else if (!marqueeMode) startAutoplay();
+                else pauseMarquee(false);
+              } else {
+                stopAutoplay();
+                if (marqueeMode) pauseMarquee(true);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        sliderObserver.observe(slider);
+
+        window.addEventListener('load', () => {
+          if (!sliderReady) initSlider();
+        });
+      }
+      }
+      document.addEventListener('cms:ready', setupTestimonialSlider, { once: true });
+      if (window.CmsPromise) {
+        window.CmsPromise.then(setupTestimonialSlider);
+      } else {
+        setupTestimonialSlider();
+      }
+    })();
+  </script>
+
+</body>
+</html>

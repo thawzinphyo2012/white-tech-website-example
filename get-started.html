@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Get Started — White Technology</title>
+  <script>
+    (function () {
+      if (window.location.hash.toLowerCase() === '#login') {
+        var admin = window.location.protocol === 'file:'
+          ? 'http://127.0.0.1:8000/admin/login'
+          : window.location.origin + '/admin/login';
+        window.location.replace(admin);
+        return;
+      }
+      var t = localStorage.getItem('theme');
+      var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+      var l = localStorage.getItem('lang');
+      if (l === 'my') document.documentElement.lang = 'my';
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { 50: '#f0f7ff', 100: '#e0effe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased" data-page="get-started">
+
+  <header class="animate-header fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-[box-shadow,background-color,border-color] duration-300" id="site-header">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2" aria-label="Main">
+      <a href="index.html#home" class="flex items-center gap-2 font-semibold text-base sm:text-lg tracking-tight min-w-0 shrink">
+        <span class="w-8 h-8 shrink-0 rounded-lg bg-brand-600 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <span class="truncate sm:hidden" data-i18n="site.brandShort">White Tech</span>
+        <span class="truncate hidden sm:inline" data-i18n="site.brand">White Technology</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-600 dark:text-slate-400">
+        <a href="index.html#home" data-i18n="nav.home" class="hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+        <a href="index.html#about" data-i18n="nav.about" class="hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
+        <a href="index.html#services" data-i18n="nav.services" class="hover:text-slate-900 dark:hover:text-white transition-colors">Services</a>
+        <a href="index.html#design" data-i18n="nav.design" class="hover:text-slate-900 dark:hover:text-white transition-colors">Design</a>
+        <a href="index.html#testimonial" data-i18n="nav.testimonial" class="hover:text-slate-900 dark:hover:text-white transition-colors">Testimonial</a>
+        <a href="index.html#faq" data-i18n="nav.faq" class="hover:text-slate-900 dark:hover:text-white transition-colors">FAQ</a>
+        <a href="contact.html" data-i18n="nav.contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="lang-toggle px-2 py-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-xs sm:text-sm font-medium min-w-[2.5rem]"
+          aria-label="Switch language"
+          title="မြန်မာ / English"
+        >
+          <span id="lang-toggle-label">မြန်မာ</span>
+        </button>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
+          aria-label="Toggle night mode"
+          aria-pressed="false"
+          title="Night mode"
+        >
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <a href="get-started.html" data-i18n="nav.getStarted" class="btn-lift hidden md:inline-flex text-sm font-medium px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
+          Get started
+        </a>
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md shadow-lg" aria-hidden="true">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1">
+        <a href="index.html#home" data-i18n="nav.home" class="mobile-nav-link">Home</a>
+        <a href="index.html#about" data-i18n="nav.about" class="mobile-nav-link">About</a>
+        <a href="index.html#services" data-i18n="nav.services" class="mobile-nav-link">Services</a>
+        <a href="index.html#design" data-i18n="nav.design" class="mobile-nav-link">Design</a>
+        <a href="index.html#testimonial" data-i18n="nav.testimonial" class="mobile-nav-link">Testimonial</a>
+        <a href="index.html#faq" data-i18n="nav.faq" class="mobile-nav-link">FAQ</a>
+        <a href="contact.html" data-i18n="nav.contact" class="mobile-nav-link">Contact</a>
+        <a href="get-started.html" data-i18n="nav.getStarted" class="btn-lift mt-2 w-full text-center px-4 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700 is-active">
+          Get started
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20 sm:pt-32 pb-12 sm:pb-20 md:pt-40 md:pb-28 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10 sm:mb-16 reveal">
+        <span data-i18n="gs.label" class="section-label text-sm font-medium text-brand-600">Get started</span>
+        <h1 data-i18n="gs.title" class="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight px-1">Start your project in four simple steps</h1>
+        <p data-i18n="gs.subtitle" class="mt-4 text-base sm:text-lg text-slate-500 max-w-2xl mx-auto px-1">
+          From first call to launch—we make onboarding clear, fast, and stress-free.
+        </p>
+      </div>
+
+      <!-- Steps -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-12 sm:mb-20 reveal-stagger">
+        <div class="card-lift relative p-6 rounded-2xl bg-white border border-slate-200">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-semibold mb-4">1</span>
+          <h2 data-i18n="gs.step1.title" class="font-semibold text-lg">Discovery call</h2>
+          <p data-i18n="gs.step1.desc" class="mt-2 text-sm text-slate-500 leading-relaxed">A 30-minute call to understand your goals, timeline, and constraints.</p>
+        </div>
+        <div class="card-lift relative p-6 rounded-2xl bg-white border border-slate-200">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-semibold mb-4">2</span>
+          <h2 data-i18n="gs.step2.title" class="font-semibold text-lg">Scope & proposal</h2>
+          <p data-i18n="gs.step2.desc" class="mt-2 text-sm text-slate-500 leading-relaxed">We deliver a clear roadmap, milestones, and fixed pricing within 3 business days.</p>
+        </div>
+        <div class="card-lift relative p-6 rounded-2xl bg-white border border-slate-200">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-semibold mb-4">3</span>
+          <h2 data-i18n="gs.step3.title" class="font-semibold text-lg">Kickoff</h2>
+          <p data-i18n="gs.step3.desc" class="mt-2 text-sm text-slate-500 leading-relaxed">Meet your dedicated team, set up tools, and align on the first sprint.</p>
+        </div>
+        <div class="card-lift relative p-6 rounded-2xl bg-white border border-slate-200">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-600 text-white text-sm font-semibold mb-4">4</span>
+          <h2 data-i18n="gs.step4.title" class="font-semibold text-lg">Build & launch</h2>
+          <p data-i18n="gs.step4.desc" class="mt-2 text-sm text-slate-500 leading-relaxed">Weekly demos, structured feedback, and a smooth handoff to production.</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-6 sm:gap-10">
+        <!-- Checklist -->
+        <div class="lg:col-span-2 reveal-left">
+          <div class="card-lift p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200">
+            <h2 data-i18n="gs.checklist.title" class="text-lg font-semibold">What we need from you</h2>
+            <p data-i18n="gs.checklist.subtitle" class="mt-2 text-sm text-slate-500">Come prepared with these basics—we'll handle the rest.</p>
+            <ul class="mt-6 space-y-4">
+              <li class="flex gap-3">
+                <span class="shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mt-0.5">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <span data-i18n="gs.checklist.1" class="text-sm text-slate-600">Project goals and success metrics</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mt-0.5">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <span data-i18n="gs.checklist.2" class="text-sm text-slate-600">Timeline and budget constraints</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mt-0.5">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <span data-i18n="gs.checklist.3" class="text-sm text-slate-600">Key stakeholders and decision-makers</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="shrink-0 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mt-0.5">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                </span>
+                <span data-i18n="gs.checklist.4" class="text-sm text-slate-600">Existing assets—brand, designs, or code</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 p-6 rounded-2xl bg-brand-600 text-white">
+            <h2 data-i18n="gs.help.title" class="font-semibold">Questions before you start?</h2>
+            <p data-i18n="gs.help.desc" class="mt-2 text-sm text-brand-100">Browse our FAQ or reach out directly—we're happy to help.</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a href="index.html#faq" data-i18n="gs.help.faq" class="text-sm font-medium underline underline-offset-2 hover:text-brand-100">View FAQ</a>
+              <a href="contact.html" data-i18n="gs.help.contact" class="text-sm font-medium underline underline-offset-2 hover:text-brand-100">Contact us</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intake form -->
+        <div class="lg:col-span-3 reveal-right">
+          <div class="mb-5">
+            <h2 data-i18n="gs.form.title" class="text-xl font-semibold">Tell us about your project</h2>
+            <p data-i18n="gs.form.subtitle" class="mt-1 text-sm text-slate-500">Fill out the form below and we'll schedule your discovery call within one business day.</p>
+          </div>
+          <form id="contact-form" class="card-lift p-5 sm:p-8 md:p-10 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="form.name">Full name</label>
+                <input type="text" id="name" name="name" required data-i18n-placeholder="form.ph.name" placeholder="John Doe"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="form.email">Email</label>
+                <input type="email" id="email" name="email" required data-i18n-placeholder="form.ph.email" placeholder="you@company.com"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow" />
+              </div>
+            </div>
+            <div class="mt-5">
+              <label for="company" class="block text-sm font-medium text-slate-700 mb-1.5"><span data-i18n="form.company">Company</span> <span class="text-slate-400 font-normal" data-i18n="form.optional">(optional)</span></label>
+              <input type="text" id="company" name="company" data-i18n-placeholder="form.ph.company" placeholder="Your company"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow" />
+            </div>
+            <div class="mt-5">
+              <label for="subject" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="form.subject">Subject</label>
+              <select id="subject" name="subject" required
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow bg-white">
+                <option value="" data-i18n="form.opt.empty">Select a topic</option>
+                <option value="project" selected data-i18n="form.opt.project">New project inquiry</option>
+                <option value="services" data-i18n="form.opt.services">Services & pricing</option>
+                <option value="support" data-i18n="form.opt.support">Technical support</option>
+                <option value="partnership" data-i18n="form.opt.partnership">Partnership</option>
+                <option value="other" data-i18n="form.opt.other">Other</option>
+              </select>
+            </div>
+            <div class="mt-5">
+              <label for="message" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="form.message">Message</label>
+              <textarea id="message" name="message" required rows="5" data-i18n-placeholder="gs.form.ph.message" placeholder="Describe your project goals, timeline, and budget..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow resize-y min-h-[120px]"></textarea>
+            </div>
+            <p id="form-error" class="hidden mt-4 text-sm text-red-600"></p>
+            <button type="submit" id="contact-submit" data-i18n="gs.form.submit" class="btn-lift mt-6 w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700">
+              Request discovery call
+            </button>
+          </form>
+
+          <div id="form-success" class="hidden p-10 rounded-2xl bg-white border border-emerald-200 text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-4">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold" data-i18n="gs.form.successTitle">You're on the list!</h3>
+            <p class="mt-2 text-slate-500" data-i18n="gs.form.successText">Thanks for reaching out. We'll contact you within one business day to schedule your discovery call.</p>
+            <button type="button" id="form-success-reset"
+              class="mt-6 text-sm font-medium text-brand-600 hover:text-brand-700" data-i18n="gs.form.successAgain">
+              Submit another request
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-100 py-10 sm:py-12 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-slate-400 text-center sm:text-left reveal-fade">
+      <p class="text-xs sm:text-sm" data-i18n="footer.rights">&copy; 2026 White Technology. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 sm:gap-6">
+        <a href="index.html#home" data-i18n="nav.home" class="hover:text-slate-600">Home</a>
+        <a href="index.html#about" data-i18n="nav.about" class="hover:text-slate-600">About</a>
+        <a href="index.html#services" data-i18n="nav.services" class="hover:text-slate-600">Services</a>
+        <a href="index.html#design" data-i18n="nav.design" class="hover:text-slate-600">Design</a>
+        <a href="index.html#testimonial" data-i18n="nav.testimonial" class="hover:text-slate-600">Testimonial</a>
+        <a href="index.html#faq" data-i18n="nav.faq" class="hover:text-slate-600">FAQ</a>
+        <a href="contact.html" data-i18n="nav.contact" class="hover:text-slate-600">Contact</a>
+        <a href="/admin" id="admin-panel-link" data-i18n="footer.admin" class="hover:text-slate-600">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="cms.js"></script>
+  <script src="site-core.js"></script>
+  <script src="contact.js"></script>
+  <script>
+    document.getElementById('form-success-reset')?.addEventListener('click', function () {
+      document.getElementById('form-success').classList.add('hidden');
+      document.getElementById('contact-form').classList.remove('hidden');
+      document.getElementById('contact-form').reset();
+      document.getElementById('subject').value = 'project';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contact — White Technology</title>
+  <script>
+    (function () {
+      if (window.location.hash.toLowerCase() === '#login') {
+        var admin = window.location.protocol === 'file:'
+          ? 'http://127.0.0.1:8000/admin/login'
+          : window.location.origin + '/admin/login';
+        window.location.replace(admin);
+        return;
+      }
+      var t = localStorage.getItem('theme');
+      var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+      var l = localStorage.getItem('lang');
+      if (l === 'my') document.documentElement.lang = 'my';
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { 50: '#f0f7ff', 100: '#e0effe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased" data-page="contact">
+
+  <header class="animate-header fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-[box-shadow,background-color,border-color] duration-300" id="site-header">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2" aria-label="Main">
+      <a href="index.html#home" class="flex items-center gap-2 font-semibold text-base sm:text-lg tracking-tight min-w-0 shrink">
+        <span class="w-8 h-8 shrink-0 rounded-lg bg-brand-600 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </span>
+        <span class="truncate sm:hidden" data-i18n="site.brandShort">White Tech</span>
+        <span class="truncate hidden sm:inline" data-i18n="site.brand">White Technology</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-600 dark:text-slate-400">
+        <a href="index.html#home" data-i18n="nav.home" class="hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+        <a href="index.html#about" data-i18n="nav.about" class="hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
+        <a href="index.html#services" data-i18n="nav.services" class="hover:text-slate-900 dark:hover:text-white transition-colors">Services</a>
+        <a href="index.html#design" data-i18n="nav.design" class="hover:text-slate-900 dark:hover:text-white transition-colors">Design</a>
+        <a href="index.html#testimonial" data-i18n="nav.testimonial" class="hover:text-slate-900 dark:hover:text-white transition-colors">Testimonial</a>
+        <a href="index.html#faq" data-i18n="nav.faq" class="hover:text-slate-900 dark:hover:text-white transition-colors">FAQ</a>
+        <a href="contact.html" data-i18n="nav.contact" class="text-slate-900 dark:text-white font-medium transition-colors">Contact</a>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="lang-toggle px-2 py-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors text-xs sm:text-sm font-medium min-w-[2.5rem]"
+          aria-label="Switch language"
+          title="မြန်မာ / English"
+        >
+          <span id="lang-toggle-label">မြန်မာ</span>
+        </button>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
+          aria-label="Toggle night mode"
+          aria-pressed="false"
+          title="Night mode"
+        >
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <a href="get-started.html" data-i18n="nav.getStarted" class="btn-lift hidden md:inline-flex text-sm font-medium px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
+          Get started
+        </a>
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md shadow-lg" aria-hidden="true">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1">
+        <a href="index.html#home" data-i18n="nav.home" class="mobile-nav-link">Home</a>
+        <a href="index.html#about" data-i18n="nav.about" class="mobile-nav-link">About</a>
+        <a href="index.html#services" data-i18n="nav.services" class="mobile-nav-link">Services</a>
+        <a href="index.html#design" data-i18n="nav.design" class="mobile-nav-link">Design</a>
+        <a href="index.html#testimonial" data-i18n="nav.testimonial" class="mobile-nav-link">Testimonial</a>
+        <a href="index.html#faq" data-i18n="nav.faq" class="mobile-nav-link">FAQ</a>
+        <a href="contact.html" data-i18n="nav.contact" class="mobile-nav-link is-active">Contact</a>
+        <a href="get-started.html" data-i18n="nav.getStarted" class="btn-lift mt-2 w-full text-center px-4 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700">
+          Get started
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20 sm:pt-32 pb-12 sm:pb-20 md:pt-40 md:pb-28 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10 sm:mb-16 reveal">
+        <span data-i18n="contact.label" class="section-label text-sm font-medium text-brand-600">Contact</span>
+        <h1 data-i18n="contact.title" class="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight px-1">Let's build something together</h1>
+        <p data-i18n="contact.subtitle" class="mt-4 text-base sm:text-lg text-slate-500 max-w-xl mx-auto px-1">
+          Have a project in mind? Send us a message—we typically respond within one business day.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-6 sm:gap-10">
+        <div class="lg:col-span-2 reveal-left">
+          <div class="space-y-6 reveal-stagger">
+          <div class="card-lift p-6 rounded-2xl bg-white border border-slate-200">
+            <div class="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h2 class="font-semibold" data-i18n="contact.email">Email</h2>
+            <a href="mailto:hello@whitetechnology.io" class="mt-1 block text-brand-600 hover:text-brand-700">hello@whitetechnology.io</a>
+            <p class="mt-1 text-sm text-slate-500" data-i18n="contact.emailNote">For general inquiries & partnerships</p>
+          </div>
+          <div class="card-lift p-6 rounded-2xl bg-white border border-slate-200">
+            <div class="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <h2 class="font-semibold" data-i18n="contact.phone">Phone</h2>
+            <a href="tel:+15551234567" class="mt-1 block text-brand-600 hover:text-brand-700">+1 (555) 123-4567</a>
+            <p class="mt-1 text-sm text-slate-500" data-i18n="contact.phoneNote">Mon–Fri, 9am–6pm PST</p>
+          </div>
+          <div class="card-lift p-6 rounded-2xl bg-white border border-slate-200">
+            <div class="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center text-brand-600 mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h2 class="font-semibold" data-i18n="contact.office">Office</h2>
+            <p class="mt-1 text-slate-600" data-i18n-html="contact.address">100 Market Street, Suite 400<br />San Francisco, CA 94105</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-brand-600 text-white">
+            <h2 class="font-semibold" data-i18n="contact.urgent">Need urgent support?</h2>
+            <p class="mt-2 text-sm text-brand-100" data-i18n="contact.urgentDesc">Existing clients can reach our 24/7 team.</p>
+            <a href="mailto:support@whitetechnology.io" class="mt-4 inline-block text-sm font-medium underline underline-offset-2 hover:text-brand-100">support@whitetechnology.io</a>
+          </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 reveal-right">
+          <form id="contact-form" class="card-lift p-5 sm:p-8 md:p-10 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="form.name">Full name</label>
+                <input type="text" id="name" name="name" required data-i18n-placeholder="form.ph.name" placeholder="John Doe"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="form.email">Email</label>
+                <input type="email" id="email" name="email" required data-i18n-placeholder="form.ph.email" placeholder="you@company.com"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow" />
+              </div>
+            </div>
+            <div class="mt-5">
+              <label for="company" class="block text-sm font-medium text-slate-700 mb-1.5"><span data-i18n="form.company">Company</span> <span class="text-slate-400 font-normal" data-i18n="form.optional">(optional)</span></label>
+              <input type="text" id="company" name="company" data-i18n-placeholder="form.ph.company" placeholder="Your company"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow" />
+            </div>
+            <div class="mt-5">
+              <label for="subject" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="form.subject">Subject</label>
+              <select id="subject" name="subject" required
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow bg-white">
+                <option value="" data-i18n="form.opt.empty">Select a topic</option>
+                <option value="project" data-i18n="form.opt.project">New project inquiry</option>
+                <option value="services" data-i18n="form.opt.services">Services & pricing</option>
+                <option value="support" data-i18n="form.opt.support">Technical support</option>
+                <option value="partnership" data-i18n="form.opt.partnership">Partnership</option>
+                <option value="other" data-i18n="form.opt.other">Other</option>
+              </select>
+            </div>
+            <div class="mt-5">
+              <label for="message" class="block text-sm font-medium text-slate-700 mb-1.5" data-i18n="form.message">Message</label>
+              <textarea id="message" name="message" required rows="5" data-i18n-placeholder="form.ph.message" placeholder="Tell us about your project..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-shadow resize-y min-h-[120px]"></textarea>
+            </div>
+            <p id="form-error" class="hidden mt-4 text-sm text-red-600"></p>
+            <button type="submit" id="contact-submit" data-i18n="form.submit" class="btn-lift mt-6 w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700">
+              Send message
+            </button>
+          </form>
+
+          <div id="form-success" class="hidden p-10 rounded-2xl bg-white border border-emerald-200 text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-4">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold" data-i18n="form.successTitle">Message sent!</h3>
+            <p class="mt-2 text-slate-500" data-i18n="form.successText">Thanks for reaching out. We'll get back to you within one business day.</p>
+            <button type="button" id="form-success-reset"
+              class="mt-6 text-sm font-medium text-brand-600 hover:text-brand-700" data-i18n="form.successAgain">
+              Send another message
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-stagger mt-12">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+          <div>
+            <p class="text-sm font-medium text-slate-900 dark:text-slate-100" data-i18n="map.title">San Francisco HQ</p>
+            <p class="text-sm text-slate-500 mt-0.5" data-i18n="map.address">100 Market Street, Suite 400</p>
+          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=100+Market+Street,+San+Francisco,+CA+94105"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-medium text-brand-600 hover:text-brand-700 shrink-0"
+            data-i18n="map.open"
+          >Open in Google Maps</a>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm bg-slate-100">
+          <iframe
+            id="contact-map"
+            title="White Technology office location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3152.065874789123!2d-122.397178!3d37.793257!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085807e5b8b3f7b%3A0x622ef05974fc5ed2!2s100%20Market%20St%2C%20San%20Francisco%2C%20CA%2094105%2C%20USA!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus"
+            class="w-full h-56 sm:h-64 md:h-96 border-0 block"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-100 py-10 sm:py-12 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-slate-400 text-center sm:text-left reveal-fade">
+      <p class="text-xs sm:text-sm" data-i18n="footer.rights">&copy; 2026 White Technology. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 sm:gap-6">
+        <a href="index.html#home" data-i18n="nav.home" class="hover:text-slate-600">Home</a>
+        <a href="index.html#about" data-i18n="nav.about" class="hover:text-slate-600">About</a>
+        <a href="index.html#services" data-i18n="nav.services" class="hover:text-slate-600">Services</a>
+        <a href="index.html#design" data-i18n="nav.design" class="hover:text-slate-600">Design</a>
+        <a href="index.html#testimonial" data-i18n="nav.testimonial" class="hover:text-slate-600">Testimonial</a>
+        <a href="index.html#faq" data-i18n="nav.faq" class="hover:text-slate-600">FAQ</a>
+        <a href="contact.html" data-i18n="nav.contact" class="hover:text-slate-600 font-medium text-slate-600">Contact</a>
+        <a href="/admin" id="admin-panel-link" data-i18n="footer.admin" class="hover:text-slate-600">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="cms.js"></script>
+  <script src="site-core.js"></script>
+  <script src="contact.js"></script>
+  <script>
+    document.getElementById('form-success-reset')?.addEventListener('click', function () {
+      document.getElementById('form-success').classList.add('hidden');
+      document.getElementById('contact-form').classList.remove('hidden');
+      document.getElementById('contact-form').reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — White Technology</title>
+  <meta http-equiv="refresh" content="0;url=http://127.0.0.1:8000/admin/login" />
+  <script>
+    (function () {
+      var target = 'http://127.0.0.1:8000/admin/login';
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        target = window.location.origin + '/admin/login';
+      }
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body style="font-family: system-ui, sans-serif; padding: 2rem; text-align: center; color: #475569;">
+  <p>Redirecting to admin panel…</p>
+  <p><a id="admin-fallback" href="http://127.0.0.1:8000/admin/login">Open admin login</a></p>
+  <p style="font-size: 0.875rem; margin-top: 2rem;">Run in terminal: <code>cd backend</code> then <code>php artisan serve</code></p>
+  <script>
+    document.getElementById('admin-fallback').href =
+      (location.protocol === 'http:' || location.protocol === 'https:')
+        ? location.origin + '/admin/login'
+        : 'http://127.0.0.1:8000/admin/login';
+  </script>
+</body>
+</html>
